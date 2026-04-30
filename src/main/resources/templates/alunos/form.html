@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:replace="~{fragments/head :: head('Alunos')}"></div>
+
+<body class="d-flex flex-column min-vh-100">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="flex-grow-1">
+    <div class="container py-4">
+
+        <h1 th:text="${aluno.id != null} ? 'Editar Aluno' : 'Novo Aluno'"></h1>
+
+        <form th:action="@{/alunos/salvar}" th:object="${aluno}" method="post">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label class="form-label">Nome</label>
+                <input type="text" th:field="*{nome}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="text" th:field="*{email}" class="form-control" placeholder="exemplo@email.com" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Curso</label>
+                <select th:field="*{curso.id}" class="form-select" required>
+                    <option value="">Selecione</option>
+                    <option th:each="cur : ${cursos}"
+                            th:value="${cur.id}"
+                            th:text="${cur.nome}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Projetos</label>
+                <select multiple th:field="*{projetos}" class="form-select">
+                    <option th:each="p : ${projetos}"
+                            th:value="${p.id}"
+                            th:text="${p.titulo}">
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a th:href="@{/alunos}" class="btn btn-secondary">Cancelar</a>
+
+        </form>
+    </div>
+</main>
+
+<div class="mt-auto" th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

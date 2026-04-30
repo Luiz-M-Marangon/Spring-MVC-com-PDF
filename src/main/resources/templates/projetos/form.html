@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head('Projetoes')"></div>
+
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="flex-grow-1">
+    <div class="container py-4">
+    <h1 th:text="${projeto.id != null} ? 'Editar Projeto' : 'Novo Projeto'"></h1>
+    <form action="/projetos/salvar" method="post" th:object="${projeto}">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Nome</label>
+            <input type="text" th:field="*{titulo}" class="form-control" id="titulo" required>
+        </div>
+        <div class="mb-3">
+            <label for="descricao" class="form-label">Descrição</label>
+            <input type="text" th:field="*{descricao}" class="form-control" id="descricao" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="/projetos" class="btn btn-secondary">Cancelar</a>
+    </form>
+    </div>
+</main>
+
+<div class="mt-auto" th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

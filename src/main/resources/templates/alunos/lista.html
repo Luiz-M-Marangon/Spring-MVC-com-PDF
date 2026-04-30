@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="~{fragments/head :: head('Alunos')}"></div>
+
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="flex-grow-1">
+    <div class="container py-4">
+    <h1>Alunos</h1>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <a class="btn btn-success me-2" href="/alunos/novo">Novo Aluno</a>
+                <a class="btn btn-danger" href="#" onclick="baixarPdfBackend()">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> PDF BackEnd
+                </a>
+                <a class="btn btn-secondary" onclick="gerarPdfFrontend()" href="#">
+                    <i class="bi bi-download"></i> PDF no Navegador
+                </a>
+
+            </div>
+        </div>
+
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Curso</th>
+                <th>Projetos</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <td th:text="${aluno.id}"></td>
+                <td th:text="${aluno.nome}"></td>
+                <td th:text="${aluno.email}"></td>
+                <td th:text="${aluno.curso != null ? aluno.curso.nome : 'Sem curso'}"></td>
+                <td>
+                    <span th:if="${#lists.isEmpty(aluno.projetos)}">Nenhum</span>
+                    <span th:if="${!#lists.isEmpty(aluno.projetos)}"
+                          th:each="f, iter : ${aluno.projetos}"
+                          th:text="${f.titulo + (iter.last ? '' : ', ')}"></span>
+                </td>
+                <td>
+                    <a th:href="@{'/alunos/editar/' + ${aluno.id}}" class="btn btn-primary btn-sm">Editar</a>
+                    <a th:href="@{'/alunos/excluir/' + ${aluno.id}}" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <nav>
+            <ul class="pagination justify-content-center">
+                <!-- Primeira Página -->
+                <li class="page-item" th:classappend="${alunos.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alunos(page=0)}">&laquo;&laquo;</a>
+                </li>
+
+                <!-- Página Anterior -->
+                <li class="page-item" th:classappend="${alunos.first} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alunos(page=${alunos.number - 1})}">&laquo;</a>
+                </li>
+
+                <!-- Páginas em volta da atual -->
+                <li class="page-item" th:each="i : ${#numbers.sequence(
+            T(java.lang.Math).max(0, alunos.number - 2),
+            T(java.lang.Math).min(alunos.totalPages - 1, alunos.number + 2)
+        )}"
+                    th:classappend="${i == alunos.number} ? 'active'">
+                    <a class="page-link" th:href="@{/alunos(page=${i})}" th:text="${i + 1}"></a>
+                </li>
+
+                <!-- Página Seguinte -->
+                <li class="page-item" th:classappend="${alunos.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alunos(page=${alunos.number + 1})}">&raquo;</a>
+                </li>
+
+                <!-- Última Página -->
+                <li class="page-item" th:classappend="${alunos.last} ? 'disabled'">
+                    <a class="page-link" th:href="@{/alunos(page=${alunos.totalPages - 1})}">&raquo;&raquo;</a>
+                </li>
+            </ul>
+        </nav>
+
+
+    </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="/js/alunos.js"></script>
+
+
+<div class="mt-auto" th:replace="~{fragments/footer :: footer}"></div>
+
+
+
+</body>
+</html>
+

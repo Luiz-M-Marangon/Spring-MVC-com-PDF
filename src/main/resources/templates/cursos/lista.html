@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:replace="fragments/head :: head('Cursos')"></div>
+
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<main class="flex-grow-1">
+    <div class="container py-4">
+    <h1>Cursos</h1>
+    <a class="btn btn-success mb-3" href="/cursos/nova">Nova Curso</a>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Carca Horária</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="curso : ${cursos}">
+            <td th:text="${curso.id}"></td>
+            <td th:text="${curso.nome}"></td>
+            <td th:text="${curso.cargaHoraria}"></td>
+            <td>
+                <a th:href="@{'/cursos/editar/' + ${curso.id}}" class="btn btn-primary btn-sm">Editar</a>
+                <a th:href="@{'/cursos/excluir/' + ${curso.id}}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+</main>
+
+<div class="mt-auto" th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
